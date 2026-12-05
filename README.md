@@ -55,16 +55,16 @@ The project does not claim that contacting a flagged customer will necessarily p
 | Machine Learning Models | Logistic Regression and Random Forest |
 | Selected Model | Random Forest |
 | Validation ROC-AUC | 0.8870 |
-| Held-Out Test ROC-AUC | 0.8883 |
+| Held-Out Test ROC-AUC | 0.8882 |
 | Decision Threshold | 0.30 |
 | Held-Out Test Set | 33,363 observations |
-| Observations Flagged | 8,378 |
-| Test Recall | 71.9% |
-| Test Precision | 61.3% |
+| Observations Flagged | 8,370 |
+| Test Recall | 71.91% |
+| Test Precision | 61.36% |
 | Model Serving | FastAPI |
 | Containerization | Docker |
 | Monitoring | Population Stability Index (PSI) |
-| Automated Testing | 20 passing tests reported in the final presentation |
+| Automated Testing | 10 passing tests and 1 warning |
 
 The final test results were reported after model selection and threshold tuning using validation data.
 
@@ -140,7 +140,8 @@ customer-retention-ml-pipeline/
 │   ├── train_random_forest.py
 │   ├── compare_models.py
 │   ├── business_sensitivity.py
-│   └── monitor_model.py
+│   ├── monitor_model.py
+│   └── evaluate_final.py
 │
 ├── tests/
 │   ├── test_api.py
@@ -311,7 +312,7 @@ The selected Random Forest model was evaluated using 33,363 held-out synthetic o
 | Model | Test ROC-AUC |
 |---|---:|
 | Logistic Regression | 0.8197 |
-| Random Forest | **0.8883** |
+| Random Forest | **0.8882** |
 
 Random Forest demonstrated stronger risk-ranking performance on the held-out test set.
 
@@ -321,21 +322,21 @@ Random Forest demonstrated stronger risk-ranking performance on the held-out tes
 |---|---:|
 | Test Observations | 33,363 |
 | Decision Threshold | 0.30 |
-| Observations Flagged | 8,378 |
-| Recorded Exits Correctly Flagged | 5,138 |
-| Non-Exits Flagged | 3,240 |
-| Recorded Exits Missed | 2,004 |
-| Recall | 71.9% |
-| Precision | 61.3% |
+| Observations Flagged | 8,370 |
+| Recorded Exits Correctly Flagged | 5,136 |
+| Non-Exits Flagged | 3,234 |
+| Recorded Exits Missed | 2,006 |
+| Recall | 71.91% |
+| Precision | 61.36% |
 
 ### Business Interpretation
 
 At the selected threshold:
 
 - Approximately 25.1% of observations were flagged for review.
-- Approximately 71.9% of recorded exits were identified.
-- Approximately 61.3% of flagged observations corresponded to recorded exits.
-- The model missed 2,004 recorded exits.
+- Approximately 71.91% of recorded exits were identified.
+- Approximately 61.36% of flagged observations corresponded to recorded exits.
+- The model missed 2,006 recorded exits.
 
 These results demonstrate predictive classification performance, not the effectiveness of retention outreach.
 
@@ -347,15 +348,15 @@ A bank would still need to verify eligibility, customer contact preferences, and
 
 The project evaluates potential retention outreach outcomes under three hypothetical financial scenarios.
 
-The analysis uses the 8,378 flagged observations from the held-out test set.
+The analysis uses the 8,370 flagged observations from the held-out test set.
 
 ### Retention Scenarios
 
 | Scenario | Cost per Contact | Assumed Save Rate | Illustrative Net Value |
 |---|---:|---:|---:|
-| Conservative | $15 | 10% | -$48,600 |
+| Conservative | $15 | 10% | -$48,510 |
 | Base Case | $10 | 20% | $121,740 |
-| Optimistic | $5 | 30% | $420,530 |
+| Optimistic | $5 | 30% | $420,390 |
 
 ### Break-Even Analysis
 
@@ -577,7 +578,7 @@ python -m pytest tests/ -v
 python -m pytest tests/ -v
 ```
 
-The final presentation reports 20 passing tests. Confirm the actual count using the latest repository version.
+The verified local test run completed with 10 passing tests and 1 warning.
 
 ### Step 13: Start the FastAPI Application
 
@@ -696,7 +697,7 @@ Confirm that the expected artifacts and reports have been generated.
 
 - Run all commands from the repository root.
 - Keep the virtual environment activated when running Python commands.
-- Download the Kaggle dataset before preprocessing or training.
+- Verify that data/train.csv exists before preprocessing or training.
 - Train the model before starting FastAPI or Docker.
 - Use the same dataset and dependency versions to reproduce reported results.
 - macOS execution is documented in the project.
@@ -818,17 +819,9 @@ The documented tests include:
 
 ### Test Results
 
-The earlier README documented:
+**Verified local result: 10 passing tests and 1 warning.**
 
-**10 passing tests and 1 warning**
-
-The final project presentation reports:
-
-**20 passing tests**
-
-The latest test count should be confirmed by executing the test suite on the final repository version.
-
-This README does not claim that the 20-test result has been independently reproduced.
+Run the test suite to independently reproduce this result.
 
 ---
 
@@ -972,9 +965,9 @@ The repository provides the documentation, implementation, and supporting resour
 
 The project demonstrates that machine learning can help prioritize customer churn risk in a synthetic banking scenario.
 
-Random Forest achieved a held-out ROC-AUC of **0.8883**.
+Random Forest achieved a held-out ROC-AUC of **0.8882**.
 
-Using the selected threshold of **0.30**, the model identified approximately **71.9% of recorded exits** while flagging approximately one quarter of test observations.
+Using the selected threshold of **0.30**, the model identified approximately **71.91% of recorded exits** while flagging approximately one quarter of test observations.
 
 These results support the use of predictive scores as a potential input to a retention review process.
 
@@ -984,3 +977,201 @@ The recommended next step is a randomized retention pilot to measure whether out
 
 ---
 
+
+
+---
+
+## 20. Final Technical Verification
+
+### Held-Out Test Evaluation
+
+Run from the repository root:
+
+```bash
+python -m src.evaluate_final
+```
+
+Expected output:
+
+```text
+CustomerId leakage check: PASS
+Training rows: 99011
+Validation rows: 32660
+Test rows: 33363
+FINAL TEST EVALUATION: PASS
+```
+
+Generated report:
+
+`reports/final_test_metrics.csv`
+
+The saved models are evaluated without retraining or
+adjusting the selected threshold on the test set.
+
+| Metric | Logistic Regression (0.50) | Random Forest (0.50) | Random Forest (0.30) |
+|---|---:|---:|---:|
+| Accuracy | 0.7532 | 0.8631 | 0.8429 |
+| Precision | 0.4531 | 0.7591 | 0.6136 |
+| Recall | 0.7382 | 0.5284 | 0.7191 |
+| F1-score | 0.5615 | 0.6231 | 0.6622 |
+| ROC-AUC | 0.8197 | 0.8882 | 0.8882 |
+| Average Precision | 0.5836 | 0.7275 | 0.7275 |
+| Estimated Net Value | $94,520 | $101,240 | $121,740 |
+
+### Final Business Evaluation
+
+Selected model: Random Forest at threshold 0.30.
+
+| Business Metric | Result |
+|---|---:|
+| Flagged observations | 8,370 |
+| True positives | 5,136 |
+| False positives | 3,234 |
+| False negatives | 2,006 |
+| True negatives | 22,987 |
+| Expected retained observations | 1,027.2 |
+| Estimated campaign cost | $83,700 |
+| Estimated gross benefit | $205,440 |
+| Estimated net value | $121,740 |
+
+Scenario assumptions:
+
+| Scenario | Contact Cost | Save Rate | Retained Value | Net Value |
+|---|---:|---:|---:|---:|
+| Conservative | $15 | 10% | $150 | -$48,510 |
+| Base | $10 | 20% | $200 | $121,740 |
+| Optimistic | $5 | 30% | $300 | $420,390 |
+
+These estimates are hypothetical and calculated at the
+observation level. Repeated CustomerIds mean that flagged
+observations are not necessarily unique customers.
+
+### Saved Model and API Verification
+
+Both saved model pipelines were successfully reloaded
+and used to generate predictions on new synthetic input.
+
+Verified synthetic input:
+
+```json
+{
+  "CreditScore": 650,
+  "Geography": "Germany",
+  "Gender": "Female",
+  "Age": 45,
+  "Tenure": 5,
+  "Balance": 120000,
+  "NumOfProducts": 1,
+  "HasCrCard": 1,
+  "IsActiveMember": 0,
+  "EstimatedSalary": 75000
+}
+```
+
+Verified Random Forest API response:
+
+```json
+{
+  "churn_probability": 0.8388,
+  "predicted_churn": 1,
+  "risk_level": "High",
+  "threshold": 0.3,
+  "recommended_action": "Prioritize for personalized retention outreach"
+}
+```
+
+Valid input returned HTTP 200.
+Invalid negative age returned HTTP 422.
+
+### Docker Verification
+
+The Docker image was successfully built and executed.
+
+- Container startup: PASS
+- Health endpoint: PASS
+- Saved model loading: PASS
+- Prediction endpoint: PASS
+- Local and Docker prediction consistency: PASS
+
+Both environments returned a churn probability of 0.8388
+for the verified synthetic input.
+
+### MLOps Monitoring Verification
+
+Run:
+
+```bash
+python -m src.monitor_model
+```
+
+| Monitoring Metric | Result |
+|---|---|
+| Reference observations | 99,011 |
+| Monitored observations | 32,660 |
+| Features monitored | 10 |
+| PSI threshold | 0.20 |
+| Baseline drift detected | No |
+| Monitoring execution | PASS |
+
+Generated files:
+
+- artifacts/monitoring_baseline.json
+- reports/monitoring_report.json
+
+### Simulated Drift Detection
+
+Run the following Python code from the repository root:
+
+```python
+import json
+from src.preprocess import load_data, split_data
+from src.monitor_model import monitor
+
+with open("artifacts/monitoring_baseline.json") as f:
+    baseline = json.load(f)
+
+df = load_data()
+train, validation, test = split_data(df)
+
+shifted = validation.copy()
+shifted["Age"] = shifted["Age"] + 25
+
+report = monitor(baseline, shifted)
+
+print(report["feature_results"]["Age"])
+
+assert report["feature_results"]["Age"]["drift_detected"]
+
+print("SIMULATED DRIFT TEST: PASS")
+```
+
+Verified result:
+
+- Drifted feature: Age
+- Age PSI: 10.343909
+- Drift detected: True
+- Simulated drift test: PASS
+
+A drift alert should trigger investigation of data quality,
+feature distributions, model performance and potential
+retraining requirements.
+
+This is a controlled batch-monitoring demonstration,
+not a live production monitoring system.
+
+### Final Verification Summary
+
+| Component | Verified Status |
+|---|---|
+| CustomerId leakage check | PASS |
+| Saved model reload | PASS |
+| Held-out test evaluation | PASS |
+| Automated tests | 10 passed |
+| FastAPI prediction | PASS |
+| API input validation | PASS |
+| Docker containerization | PASS |
+| Batch monitoring | PASS |
+| Simulated drift detection | PASS |
+
+Independent peer reproduction remains a separate
+validation requirement.
