@@ -23,6 +23,31 @@ through five integrated modules.
 **Technology Stack:** Python, Streamlit, Plotly, Pandas,
 NumPy, Scikit-learn, FastAPI, Docker, and Joblib.
 
+### How to Use the Dashboard
+
+1. **Executive Overview**
+   - Explore business KPIs, customer churn trends, and model performance.
+   - Review key findings and customer retention insights.
+
+2. **Customer Risk Prediction**
+   - Enter customer information, including age, credit score, account balance, and banking activity.
+   - Generate a churn risk score and review the recommended retention action.
+
+3. **Batch Customer Prediction**
+   - Download the sample CSV template.
+   - Upload customer records to generate batch predictions.
+   - Filter customers by risk level and download prediction results.
+
+4. **Retention Campaign Simulator**
+   - Adjust the campaign budget, contact cost, retention success rate, and value per retained customer.
+   - Compare estimated net value, ROI, and break-even retention rates.
+
+5. **Model Monitoring**
+   - Review feature stability and Population Stability Index (PSI) scores.
+   - Simulate data drift and observe monitoring alerts.
+
+**Note:** The dashboard is accessible online without local installation. Use synthetic or authorized demonstration data only. Financial outcomes are illustrative estimates, not actual business results.
+
 
 ## 1. Executive Summary
 
