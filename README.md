@@ -156,13 +156,13 @@ Confirm eligibility, contact preferences and duplicate IDs before outreach. Set 
 ```text
 jpmorganchase-customer-churn-prediction/
 ├── api/
-│   └── main.py                         # FastAPI prediction service
+│   └── main.py                          # FastAPI prediction service
 ├── src/
-│   ├── preprocess.py                   # Group-aware split and preprocessing
-│   ├── train_model.py                  # Logistic Regression training
-│   ├── train_random_forest.py          # Random Forest training
-│   ├── evaluate_final.py               # Held-out evaluation
-│   └── monitor_model.py                # PSI monitoring
+│   ├── preprocess.py                    # Group-aware split and preprocessing
+│   ├── train_model.py                   # Logistic Regression training
+│   ├── train_random_forest.py           # Random Forest training
+│   ├── evaluate_final.py                # Held-out evaluation
+│   └── monitor_model.py                 # PSI monitoring
 ├── tests/
 │   ├── test_api.py
 │   └── test_monitor_model.py
@@ -171,8 +171,8 @@ jpmorganchase-customer-churn-prediction/
 │   ├── random_forest_pipeline.joblib
 │   └── monitoring_baseline.json
 ├── data/
-│   ├── train.csv                       # Labeled dataset
-│   └── test.csv                        # Unlabeled competition dataset
+│   ├── train.csv                        # Labeled dataset
+│   └── test.csv                         # Unlabeled competition dataset
 ├── reports/
 │   ├── 01_churn_distribution.png
 │   ├── 02_churn_by_activity.png
@@ -192,7 +192,8 @@ jpmorganchase-customer-churn-prediction/
 │   ├── Bank_Customer_Churn_JPMorganChase_P3.pdf
 │   ├── Bank_Customer_Churn_JPMorganChase_P3.html
 │   ├── Bank_Customer_Churn_JPMorganChase_Final_Presentation.pptx
-│   └── business_objectives.md
+│   ├── business_objectives.md
+│   └── feedback_revision_log.md
 ├── Dockerfile
 ├── .dockerignore
 ├── .gitignore
@@ -202,6 +203,7 @@ jpmorganchase-customer-churn-prediction/
 ```
 
 Selected project files are shown; additional analysis scripts and reports may also be present.
+
 
 ## 11. How to Run on macOS and Windows
 
