@@ -5,6 +5,12 @@
 
 Independent business analytics and machine learning project using synthetic Kaggle data. This project is not affiliated with JPMorganChase and does not use its actual customer records.
 
+## Live Interactive Dashboard
+
+[![Launch Dashboard](https://img.shields.io/badge/Launch_Dashboard-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://customer-retention-ml-dashboard.streamlit.app/)
+
+Explore the interactive machine learning and customer retention analytics platform.
+
 ## 1. Executive Summary
 
 This project delivers a reproducible customer churn decision-support prototype that ranks at-risk records, prioritizes retention outreach and estimates campaign economics. Logistic Regression and Random Forest are compared using group-disjoint training, validation and test partitions. Random Forest is selected with a decision threshold of 0.30 based on validation-set business value.
