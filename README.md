@@ -151,6 +151,66 @@ Base case: 8,370 contacts, 5,136 true positives, 1,027.2 expected saves, $83,700
 
 Confirm eligibility, contact preferences and duplicate IDs before outreach. Set a staffing-based contact cap. Randomize eligible customers into outreach and control groups, then compare incremental retention, actual net value, subgroup outcomes, complaints and opt-outs before expanding. Model scores are not estimates of treatment response or guaranteed calibrated probabilities.
 
+## Interactive Banking Decision Support Dashboard
+
+The project includes an interactive Streamlit application
+that integrates machine learning, business analytics,
+financial simulation, and model monitoring into a unified
+customer retention decision support platform.
+
+### Dashboard Features
+
+| Module | Description |
+|---|---|
+| Executive Overview | Business KPIs, customer churn analysis, model performance, and financial insights. |
+| Customer Risk Prediction | Individual customer risk assessment and personalized retention recommendations. |
+| Batch Customer Prediction | CSV upload, batch risk scoring, customer prioritization, and downloadable prediction results. |
+| Retention Campaign Simulator | Interactive budget planning, financial sensitivity analysis, estimated ROI, and break-even analysis. |
+| Model Monitoring | Population Stability Index (PSI), feature stability analysis, and interactive data drift simulation. |
+
+### Run the Dashboard Locally
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Launch the Streamlit application from the repository root:
+
+```bash
+python -m streamlit run app/Executive_Overview.py
+```
+
+Open the application in your browser:
+
+http://localhost:8501
+
+### Dashboard Technology Stack
+
+- Streamlit
+- Plotly
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Joblib
+
+### Responsible Use
+
+The application uses synthetic customer data and is
+intended for educational and analytical demonstration.
+
+Individual and batch predictions use equal-weight
+geographic score averaging when geography is not provided.
+This scoring approach has not been independently validated.
+
+Financial projections represent hypothetical scenarios,
+not actual business outcomes.
+
+This independent academic project is not affiliated
+with JPMorgan Chase.
+
 ## 10. Repository Structure
 
 ```text
