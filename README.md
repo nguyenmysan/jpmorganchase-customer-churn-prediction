@@ -232,54 +232,73 @@ with JPMorgan Chase.
 
 ## 10. Repository Structure
 
+The repository follows a modular architecture integrating
+data analysis, machine learning, interactive dashboards,
+API deployment, automated testing, and MLOps monitoring.
+
 ```text
 jpmorganchase-customer-churn-prediction/
-├── api/
-│   └── main.py                          # FastAPI prediction service
-├── src/
-│   ├── preprocess.py                    # Group-aware split and preprocessing
-│   ├── train_model.py                   # Logistic Regression training
-│   ├── train_random_forest.py           # Random Forest training
-│   ├── evaluate_final.py                # Held-out evaluation
-│   └── monitor_model.py                 # PSI monitoring
-├── tests/
-│   ├── test_api.py
-│   └── test_monitor_model.py
-├── artifacts/
+│
+├── .devcontainer/                # Development environment configuration
+│   └── devcontainer.json
+│
+├── .streamlit/                   # Streamlit theme and configuration
+│   └── config.toml
+│
+├── api/                          # REST API for model inference
+│   └── main.py
+│
+├── app/                          # Interactive decision-support dashboard
+│   ├── Executive_Overview.py     # Executive KPIs and business insights
+│   └── pages/
+│       ├── 1_Customer_Risk_Prediction.py
+│       ├── 2_Batch_Customer_Prediction.py
+│       ├── 3_Retention_Campaign_Simulator.py
+│       └── 4_Model_Monitoring.py
+│
+├── artifacts/                    # Trained models and monitoring baseline
 │   ├── logistic_regression_pipeline.joblib
 │   ├── random_forest_pipeline.joblib
 │   └── monitoring_baseline.json
-├── data/
-│   ├── train.csv                        # Labeled dataset
-│   └── test.csv                         # Unlabeled competition dataset
-├── reports/
-│   ├── 01_churn_distribution.png
-│   ├── 02_churn_by_activity.png
-│   ├── 03_churn_by_products.png
-│   ├── 04_churn_by_age.png
-│   ├── model_roc_comparison.png
-│   ├── model_precision_recall_comparison.png
+│
+├── data/                         # Synthetic customer datasets
+│   ├── train.csv
+│   └── test.csv
+│
+├── docs/                         # Reports, presentations and documentation
+│
+├── reports/                      # Model evaluation and business analysis
 │   ├── data_quality.csv
 │   ├── model_comparison.csv
+│   ├── logistic_regression_metrics.csv
+│   ├── random_forest_metrics.csv
+│   ├── final_test_metrics.csv
 │   ├── threshold_business_analysis.csv
 │   ├── business_sensitivity_analysis.csv
-│   ├── final_test_metrics.csv
-│   └── monitoring_report.json
-├── docs/
-│   ├── Bank_Customer_Churn_JPMorganChase_P1.pdf
-│   ├── Bank_Customer_Churn_JPMorganChase_P2.pdf
-│   ├── Bank_Customer_Churn_JPMorganChase_P3.pdf
-│   ├── Bank_Customer_Churn_JPMorganChase_P3.html
-│   ├── Bank_Customer_Churn_JPMorganChase_Final_Presentation.pptx
-│   ├── business_objectives.md
-│   └── feedback_revision_log.md
-├── Dockerfile
-├── .dockerignore
-├── .gitignore
-├── requirements.txt
-├── requirements-lock.txt
-└── README.md
+│   ├── monitoring_report.json
+│   └── ...                       # EDA charts and evaluation visualizations
+│
+├── src/                          # Data processing and machine learning
+│   ├── preprocess.py
+│   ├── train_model.py
+│   ├── train_random_forest.py
+│   ├── evaluate_final.py
+│   ├── monitor_model.py
+│   └── ...                       # Supporting analytics scripts
+│
+├── tests/                        # Automated testing and validation
+│   ├── test_api.py
+│   └── test_monitor_model.py
+│
+├── .dockerignore                 # Docker build exclusions
+├── .gitignore                    # Git tracking exclusions
+├── Dockerfile                    # Containerized API deployment
+├── requirements.txt              # Project dependencies
+├── requirements-lock.txt         # Verified local dependency versions
+└── README.md                     # Project overview and documentation
 ```
+
+### Interactive Dashboard Components
 
 Selected project files are shown; additional analysis scripts and reports may also be present.
 
