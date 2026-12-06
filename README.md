@@ -5,9 +5,7 @@
 
 Independent business analytics and machine learning project using synthetic Kaggle data. This project is not affiliated with JPMorganChase and does not use its actual customer records.
 
-## Live Interactive Dashboard
-
-[![Launch Dashboard](https://img.shields.io/badge/Launch_Dashboard-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://customer-retention-ml-dashboard.streamlit.app/)
+**[🚀 Launch Live Dashboard](https://customer-retention-ml-dashboard.streamlit.app/)**
 
 Explore the interactive machine learning and customer retention analytics platform.
 
