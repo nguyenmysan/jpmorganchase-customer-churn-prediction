@@ -413,8 +413,4 @@ The final release includes both fitted artifacts, explicit held-out evaluation, 
 - [FastAPI: Request body](https://fastapi.tiangolo.com/tutorial/body/)
 - [Docker: Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/)
 
-## 19. Project Ownership
 
-Nguyen My San developed the business framing, data analysis, model evaluation, retention policy and technical delivery. AI assistance supported implementation revisions, auditing, testing and communication; the author remains responsible for the work.
-
-[GitHub repository](https://github.com/nguyenmysan/jpmorganchase-customer-churn-prediction)
