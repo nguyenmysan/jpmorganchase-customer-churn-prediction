@@ -5,9 +5,24 @@
 
 Independent business analytics and machine learning project using synthetic Kaggle data. This project is not affiliated with JPMorganChase and does not use its actual customer records.
 
+## Interactive Customer Retention Dashboard
 **[🚀 Launch Live Dashboard](https://customer-retention-ml-dashboard.streamlit.app/)**
 
-Explore the interactive machine learning and customer retention analytics platform.
+The interactive dashboard transforms machine learning
+predictions into actionable customer retention insights
+through five integrated modules.
+
+| Dashboard Module | Key Features |
+|---|---|
+| Executive Overview | Business KPIs, churn trends, model performance, and strategic insights |
+| Customer Risk Prediction | Individual churn risk scoring and personalized retention recommendations |
+| Batch Customer Prediction | CSV upload, batch predictions, risk segmentation, and downloadable results |
+| Retention Campaign Simulator | Interactive budget planning, estimated ROI, and break-even analysis |
+| Model Monitoring | Population Stability Index (PSI), feature stability, and interactive drift simulation |
+
+**Technology Stack:** Python, Streamlit, Plotly, Pandas,
+NumPy, Scikit-learn, FastAPI, Docker, and Joblib.
+
 
 ## 1. Executive Summary
 
