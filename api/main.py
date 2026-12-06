@@ -28,13 +28,13 @@ model = joblib.load(MODEL_PATH) if MODEL_PATH.exists() else None
 
 
 class CustomerInput(BaseModel):
-    CreditScore: int = Field(..., ge=0)
-    Geography: str
-    Gender: str
-    Age: float = Field(..., ge=0)
-    Tenure: int = Field(..., ge=0)
+    CreditScore: int = Field(..., ge=300, le=850)
+    Geography: Literal["France", "Germany", "Spain"]
+    Gender: Literal["Male", "Female"]
+    Age: float = Field(..., ge=18, le=100)
+    Tenure: int = Field(..., ge=0, le=10)
     Balance: float = Field(..., ge=0)
-    NumOfProducts: int = Field(..., ge=0)
+    NumOfProducts: int = Field(..., ge=1, le=4)
     HasCrCard: Literal[0, 1]
     IsActiveMember: Literal[0, 1]
     EstimatedSalary: float = Field(..., ge=0)
