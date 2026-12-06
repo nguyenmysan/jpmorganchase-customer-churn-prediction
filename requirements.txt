@@ -1,12 +1,12 @@
-
 pandas
 numpy
 matplotlib
 seaborn
-scikit-learn
+scikit-learn==1.9.1
 joblib
 fastapi
 uvicorn[standard]
 httpx
 pytest
-
+streamlit==1.68.0
+plotly==7.2.0
